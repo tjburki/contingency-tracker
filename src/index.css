@@ -32,3 +32,9 @@ code {
 .list-item ~ .list-item {
   border-top: 1px solid #D5D5D5;
 }
+
+@media(max-width: 600px) {
+  html {
+    font-size: .5em !important;
+  }
+}
