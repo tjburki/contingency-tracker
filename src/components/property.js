@@ -22,20 +22,25 @@ class Property extends React.Component {
                 justifyContent: 'space-between', alignItems: 'center'}}
             >
                 <div>
-                    {address}, {city}, {state}
+                    <div>
+                        {address} 
+                    </div>
+                    <div style={{fontSize: '1.1rem'}}>{city}, {state}</div>
                 </div>
-                <div style={{fontSize: '1rem'}}>
+                <div className='text-right' style={{fontSize: '1rem'}}>
                 {
                     soonestContingency.date
                         ?   <div 
                                 className={`text-${dateClass}`}
                             >
-                                {
-                                    soonestContingency.name
-                                } 
-                                {   
-                                    <span style={{paddingLeft: 15}}>{soonestDate.toLocaleDateString('en-us', {month: '2-digit', day: '2-digit', year: 'numeric'})}</span>
-                                }
+                                <div>
+                                    {
+                                        soonestContingency.name
+                                    } 
+                                </div>
+                                <div>
+                                    {soonestDate.toLocaleDateString('en-us', {month: '2-digit', day: '2-digit', year: 'numeric'})}
+                                </div>
                             </div> 
                         :   <i>No upcoming contingencies</i>
                 }
