@@ -11,3 +11,24 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+.react-datepicker-wrapper {
+  width: 100%;
+}
+
+.row ~ .row {
+  margin-top: 10px;
+}
+
+.row.btn-row {
+  margin-top: 25px;
+}
+
+.list-item {
+  text-align: left;
+  padding: 25px 0;
+}
+
+.list-item ~ .list-item {
+  border-top: 1px solid #D5D5D5;
+}
