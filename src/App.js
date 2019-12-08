@@ -1,24 +1,57 @@
 import React from 'react';
-import logo from './logo.svg';
 import './App.css';
 import ListContainer from './components/list/list-container';
 import {connect} from 'react-redux';
+import Property from './components/property';
 
-function App({editing, properties, editProperty}) {
+function App({editing, properties, editProperty, addProperty}) {
   return (
     <div className="App">
+      <div className='header'>
+        <div>
+          <span>
+            <i className='fa fa-sun-o'></i> Shine
+          </span>
+          <span className='app-name'>
+            Contingency Tracker
+          </span>
+        </div>
+        <div style={{display: 'flex', alignItems: 'center'}}>
+          {
+            !editing
+            ? <button 
+                className='btn btn-outline-light'
+                onClick={addProperty}
+              >
+                <i className='fa fa-plus'></i> Add Property
+              </button>
+            : null
+          }
+        </div>
+      </div>
+      <div style={{maxWidth: 800, margin: 'auto', padding: 25}}>
       {
-        editing ? <ListContainer /> : <div style={{maxWidth: 800, margin: 'auto'}}>{properties.map(p => { 
-          const soonestDate = p.contingencies.length ? p.contingencies.reduce((a, b) => a.date > b.date ? b : a).date : new Date();
-          const timeDiff = Math.abs(soonestDate.getTime() - new Date().getTime());
-          const diffDays = Math.ceil(timeDiff / (1000 * 3600 * 24)); 
-          const dateClass = diffDays <= 2 ? 'danger' : diffDays <= 7 ? 'warning' : '';
-          return <div key={p.id} className='list-item' onClick={() => editProperty(p.id)} style={{fontSize: '1.3rem', cursor: 'pointer', display: 'flex', justifyContent: 'space-between'}}>
-            <div>{p.address}, {p.city}, {p.state}</div>{p.contingencies.length ? <div className={`text-${dateClass}`}>{diffDays <= 2 ? <i className='fa fa-exclamation-circle'></i> : diffDays <= 7 ? <i className='fa fa-warning'></i> : null} {soonestDate.toLocaleDateString()}</div> : null}
-      </div>;})}</div>
+        editing 
+          ?   <ListContainer /> 
+          :   <div>
+                {
+                  properties.length 
+                    ?   properties.map(p => <Property {...p} editProperty={editProperty} />) 
+                    :   <div className='row text-center' style={{fontSize: '1.3rem', height: 38}}>
+                          <div className='col-12'>
+                            <i>Please add a property to begin</i>
+                          </div>
+                        </div>
+                }
+              </div>
       }
+      </div>
     </div>
   );
 }
 
-export default connect(state => ({editing: state.editing, properties: state.properties}), dispatch => ({editProperty: (id) => dispatch({type: 'EDIT_PROPERTY', payload: id})}))(App);
+export default connect(state => ({editing: state.editing, properties: state.properties}), 
+dispatch => ({
+  editProperty: (id) => dispatch({type: 'EDIT_PROPERTY', payload: id}), 
+  addProperty: () => dispatch({type: 'ADD_PROPERTY'})
+}))(App);

@@ -1,50 +1,69 @@
-import { createStore, applyMiddleware } from 'redux';
+import { createStore, compose, applyMiddleware } from 'redux';
 import { contingencyTypes } from './constants';
 import thunk from 'redux-thunk';
+import persistState from 'redux-localstorage';
+import {updatePropertyInArray} from './helpers';
 
 const defaultState = {
-    contingencyTypes,
-    properties: [
-        {
-            id: 1,
-            address: '123 Madeup Lane',
-            city: 'Lake Mills',
-            state: 'WI', 
-            contingencies: [
-                {
-                    id: 1,
-                    contingencyTypeId: 3,
-                    date: new Date()
-                },
-                {
-                    id: 2,
-                    contingencyTypeId: 3,
-                    date: new Date()
-                }
-            ]
-        },
-        {
-            id: 2,
-            address: '456 Madeup Lane',
-            city: 'Lake Mills',
-            state: 'WI', 
-            contingencies: [
-                {
-                    id: 1,
-                    contingencyTypeId: 5,
-                    date: new Date()
-                },
-            ]
-        }
-    ],
+    properties: [],
     editing: null
 };
 
+const defaultContingencies = contingencyTypes.map(ct => ({
+    id: ct.id, 
+    name: ct.name,
+    date: null
+}));
+
 const appReducer = (state = defaultState, action) => {
     switch(action.type) {
+        case 'ADD_PROPERTY':
+            let properties = [...state.properties];
+            const nextId = (properties.length ? (properties.reduce(function(prev, current) {
+                if (+current.id > +prev.id) {
+                    return current;
+                } else {
+                    return prev;
+                }
+            }).id || 0) : 0) + 1;
+            const newProperty = {
+                id: nextId,
+                address: '',
+                city: '',
+                state: 'WI', 
+                contingencies: defaultContingencies
+            };
+            return {
+                ...state,
+                editing: newProperty
+            };
+        case 'UPDATE_ADDRESS':
+            return {
+                ...state,
+                    editing: {
+                        ...state.editing,
+                        address: action.payload
+                    }
+            };
+        case 'UPDATE_CITY':
+            return {
+                ...state,
+                editing: {
+                    ...state.editing,
+                    city: action.payload
+                }
+            };
+        case 'UPDATE_STATE':
+            return {
+                ...state,
+                editing: {
+                    ...state.editing,
+                    state: action.payload
+                }
+            };
         case 'UPDATE_CONTINGENCY':
             const c = {...action.payload};
-            const contingencies = state.editing.contingencies.map(cont => c.id == cont.id ? {...c} : {...cont});
+            const contingencies = updatePropertyInArray(state.editing.contingencies, c.id, 'date', c.date);
 
             return {
                 ...state,
@@ -53,39 +72,15 @@ const appReducer = (state = defaultState, action) => {
                     contingencies
                 }
             };
-        case 'ADD_CONTINGENCY':
-            let scontingencies = [...(state.editing.contingencies || [])];
-            scontingencies.push({
-                id: state.editing.contingencies.length ? state.editing.contingencies.reduce(function(prev, current) {
-                    if (+current.id > +prev.id) {
-                        return current;
-                    } else {
-                        return prev;
-                    }
-                }).id + 1 : 1, 
-                contingencyTypeId: 1, 
-                date: new Date()
-            });
-
-            return {
-                ...state,
-                editing: {
-                    ...state.editing,
-                    contingencies: scontingencies
-                }
-            };
-        case 'DELETE_CONTINGENCY':
-                let contingenciesWithDelete = [...state.editing.contingencies.filter(c => c.id != action.payload)];
-
-                return {
-                    ...state,
-                    editing: {
-                        ...state.editing,
-                        contingencies: contingenciesWithDelete
-                    }
-                };
         case 'SAVE_PROPERTY':
-            let newProperties = state.properties.map(p => p.id == action.payload ? {...state.editing} : p);
+            let newProperties = [...state.properties];
+            let existingProperty = newProperties.find(p=> p.id == action.payload);
+            if (existingProperty) {
+                newProperties = newProperties.map(p => p.id == action.payload ? state.editing : p);
+            }
+            else {
+                newProperties.push(state.editing);
+            }
             
 
             return {
@@ -108,4 +103,6 @@ const appReducer = (state = defaultState, action) => {
     }
 }
 
-export default createStore(appReducer, applyMiddleware(thunk));
+const enhancer = compose(applyMiddleware(thunk), persistState());
+
+export default createStore(appReducer, defaultState, enhancer);

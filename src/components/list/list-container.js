@@ -4,7 +4,6 @@ import List from './list';
 const mapStateToProps = (state) => {
     console.log(state);
     return {
-        contingencyTypes: state.contingencyTypes,
         property: state.editing
     };
 };
@@ -15,7 +14,10 @@ const mapDispatchToProps = (dispatch) => {
         addContingency: () => dispatch({type: 'ADD_CONTINGENCY'}),
         deleteContingency: (id) => dispatch({type: 'DELETE_CONTINGENCY', payload: id}),
         saveProperty: (id) => dispatch({type: 'SAVE_PROPERTY', payload: id}),
-        cancel: () => dispatch({type: 'CANCEL_EDITING'})
+        cancel: () => dispatch({type: 'CANCEL_EDITING'}),
+        updateAddress: (address) => dispatch({type: 'UPDATE_ADDRESS', payload: address}),
+        updateCity: (city) => dispatch({type: 'UPDATE_CITY', payload: city}),
+        updateState: (s) => dispatch({type: 'UPDATE_STATE', payload: s})
     };
 };
 
