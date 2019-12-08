@@ -42,7 +42,7 @@ class Property extends React.Component {
                                     <span style={{paddingLeft: 15}}>{soonestDate.toLocaleDateString('en-us', {month: '2-digit', day: '2-digit', year: 'numeric'})}</span>
                                 }
                             </div> 
-                        :   <i>No upcoming contingencies</i>
+                        :   <i>No&nbsp;upcoming&nbsp;contingencies</i>
                 }
                 </div>
             </div>
