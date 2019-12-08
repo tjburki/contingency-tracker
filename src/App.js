@@ -29,7 +29,7 @@ function App({editing, properties, editProperty, addProperty}) {
           }
         </div>
       </div>
-      <div style={{maxWidth: 800, margin: 'auto', padding: 25}}>
+      <div style={{maxWidth: 800, margin: 'auto', padding: 25, marginTop: 75}}>
       {
         editing 
           ?   <ListContainer /> 
