@@ -21,13 +21,8 @@ class Property extends React.Component {
                 display: 'flex', 
                 justifyContent: 'space-between', alignItems: 'center'}}
             >
-                <div className='row'>
-                    <div className='col-12'>
-                        {address}
-                    </div>
-                    <div className='col-12' style={{fontSize: '1.1rem'}}>
-                        {city}, {state}
-                    </div>
+                <div>
+                    {address}, {city}, {state}
                 </div>
                 <div style={{fontSize: '1rem'}}>
                 {
@@ -42,7 +37,7 @@ class Property extends React.Component {
                                     <span style={{paddingLeft: 15}}>{soonestDate.toLocaleDateString('en-us', {month: '2-digit', day: '2-digit', year: 'numeric'})}</span>
                                 }
                             </div> 
-                        :   <i>No&nbsp;upcoming&nbsp;contingencies</i>
+                        :   <i>No upcoming contingencies</i>
                 }
                 </div>
             </div>

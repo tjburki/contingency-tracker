@@ -4,22 +4,21 @@ import Contingency from './contingency';
 const List = ({property, updateContingency, deleteContingency, saveProperty, cancel, updateAddress, updateCity, updateState}) =>
     <form onSubmit={e => { e.preventDefault(); saveProperty(property.id);}}>
         <div className='row'>
-            <div className='col-6'>
+            <div className='col-12 col-md-6 mb-2'>
                 <input required className='form-control' type='text' value={property.address} placeholder='Address' onChange={e => updateAddress(e.target.value)} />
             </div>
-            <div className='col-4'>
+            <div className='col-8 col-md-4'>
                 <input required className='form-control' type='text' value={property.city} placeholder='City' onChange={e => updateCity(e.target.value)} />
             </div>
-            <div className='col-2'>
+            <div className='col-4 col-md-2'>
                 <input required className='form-control' type='text' value={property.state} placeholder='State' onChange={e => updateState(e.target.value)} />
             </div>
         </div>
         {
             property.contingencies && property.contingencies.length 
-                ?   property.contingencies.map((c, i) => 
-                        <div className='list-item'>
+                ?   property.contingencies.map(c => 
+                        <div key={c.id} className='list-item'>
                             <Contingency 
-                                key={i} 
                                 id={c.id} 
                                 name={c.name} 
                                 date={c.date} 
