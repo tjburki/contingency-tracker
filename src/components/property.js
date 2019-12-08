@@ -21,8 +21,13 @@ class Property extends React.Component {
                 display: 'flex', 
                 justifyContent: 'space-between', alignItems: 'center'}}
             >
-                <div>
-                    {address}, {city}, {state}
+                <div className='row'>
+                    <div className='col-12'>
+                        {address}
+                    </div>
+                    <div className='col-12' style={{fontSize: '1.1rem'}}>
+                        {city}, {state}
+                    </div>
                 </div>
                 <div style={{fontSize: '1rem'}}>
                 {
